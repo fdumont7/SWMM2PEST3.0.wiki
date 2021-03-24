@@ -15,3 +15,6 @@ PEST is a [parameter estimation software package](https://pesthomepage.org/)
 
 SWMM2PEST uses PEST version 14.2
 
+# SWMM2PEST Development
+[Setup SWMM2PEST for Development in PyCharm](https://github.com/fdumont7/SWMM2PEST3.0/wiki/Setup-SWMM2PEST-for-Development-in-PyCharm)
+
