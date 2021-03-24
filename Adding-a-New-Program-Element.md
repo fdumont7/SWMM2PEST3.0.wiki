@@ -20,7 +20,13 @@ Parameters pest can calibrate must be numeric. To decide what parameters to add 
 13. In the folder the UI file is in type in Command Prompt : pyuic5 MainFrame.ui > MainFrameUI.py
 14. Move new MainFrame.py file into PY_UI_Files folder and replace old one.
 ## Code
+
+***
+
 ### Make a new Class
+
+***
+
 
 Create a new class titled "ProgramElement.py" with ProgramElement replaced with the name of the element that is being added
 
@@ -74,7 +80,13 @@ class programElement():
         return list_of_selected_pars
 </pre>
 
+
+***
+
 ### Add to ReadSections.py
+
+***
+
 add to imports:
 <pre>From Core.ProgramElement import ProgramElement</pre>
 
