@@ -36,7 +36,7 @@ Template:
 
 # Project: SWMM2PEST
 # Version: V.0
-# Date:   MM/DD/YYYY (version V.0; author: John Smith)
+# Date:   MM/DD/YYYY (version V.0; author: firstname lastname)
 #
 # Class type for programElements and all its parameters as variables
 
