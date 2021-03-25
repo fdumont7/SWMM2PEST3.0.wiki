@@ -171,7 +171,9 @@ def readProgramElementParametersValue(self):
 ### Add Program element code to other methods in MainFrame
 
 ***
-
+#### in def __init__:
+before self.inp_fname='':
+<pre> current_PE = None </pre>
 #### In loadPestCalibrationWindow:
 before write_sections_data = write_sections(self.subcatchments_data, self.lid_controls_data)
 <pre>self.saveProgramElementParameterValue()</pre>
