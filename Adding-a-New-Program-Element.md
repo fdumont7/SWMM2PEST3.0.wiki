@@ -28,7 +28,7 @@ Parameters pest can calibrate must be numeric. To decide what parameters to add 
 ***
 
 
-Create a new class titled "ProgramElement.py" with ProgramElement replaced with the name of the element that is being added
+Create a new class titled "ProgramElement.py" under the core file with ProgramElement replaced with the name of the element that is being added
 
 Template:
 <pre>
@@ -126,6 +126,128 @@ In the return statement add:
 
 <pre> self.programElement_data </pre>
 
+***
 
+### Add Methods to MainFrame.py under class MainFrame
+
+***
+Template:
+<pre>
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# ProgramElement
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+def InitiateProgramElementUIForm(self):  # Initialize ProgramElement UI Form
+    for i in range(len(self.programElement_data)):
+        self.programElement_data[i].parameter1_line_edit_form = Ui_Form()
+        self.programElement_data[i].parameter2_line_edit_form = Ui_Form()
+        . . .  
+        self.programElement_data[i].parameterN_line_edit_form = Ui_Form()
+
+def clickedSlotProgramElement(self, item):
+    for i in range(len(self.programElement_data)):
+        if self.programElement_data[i].name == item.text():
+            self.current_PE = self.programElement_data[i]
+
+    self.displaySubAndLIDWindow(item, "ProgramElement")
+
+def saveProgramElementParametersValue(self):
+    if self.current_programElement != None:
+        self.saveParameterValues("ProgramElement",self.current_programElement.parameter1)
+        self.saveParameterValues("ProgramElement",self.current_programElement.parameter2)
+	. . .
+        self.saveParameterValues("ProgramElement",self.current_programElement.parameterN)
+
+def readProgramElementParametersValue(self):
+    print(self.current_programElement.name)
+    self.readParameterValues("ProgramElement",self.current_programElement.parameter1)
+    self.readParameterValues("ProgramElement",self.current_programElement.parameter2)
+    . . .
+    self.readParameterValues(self.current_programElement.parameterN)
+</pre>
+
+***
+
+### Add Program element code to other methods in MainFrame
+
+***
+
+#### In loadPestCalibrationWindow:
+before write_sections_data = write_sections(self.subcatchments_data, self.lid_controls_data)
+<pre>self.saveProgramElementParameterValue()</pre>
+
+#### In loadMainFrame:
+before self.InitiateLIDUIForm:
+<pre>
+self.programElement_data = all_data[N] 
+	
+programElements_listItems = []
+	
+for i in range(len(self.programElement_data)):
+    programElements_listItems.append(QtWidgets.QListWidgetItem(self.programElement_data[i].name))
+
+for i in range(len(programElements_listItems)):
+    self.mainFrame.listProgramElement.addItem((programElements_listItems[i])) # Display ProgramElement name in Main Frame
+
+self.mainFrame.listProgramElement.itemClicked[QtWidgets.QListWidgetItem].connect(self.clickedSlotProgramElement)
+</pre>
+before self.run_swmm():
+<pre> self.InitiateProgramElementUIForm </pre>
+
+#### In displaySubandLIDWindow:
+At the end of the method:
+<pre>
+if type_of == "Program Element":
+    for i in reversed(range(self.mainFrame.formLayout_PE.count())):  # clear formLayout_PE
+        self.mainFrame.formLayout_PE.itemAt(i).widget().setParent(None)
+
+    # save current program element data (lower limit, uper limit, Fixed, None
+    self.saveProgramElementParametersValue()
+
+    # read current Program Element data (lower limit, upper limit, fixed, None
+    self.readProgramElementParametersValue()
+
+    parameter1_edit = self.createLineEdit(self.current_PE.parameter1)
+    parameter2_edit = self.createLineEdit(self.current_PE.parameter2)
+    ...
+    parameterN_edit = self.createLineEdit(self.current_PE.parameterN)
+
+    self.mainFrame.formLayout_PE.addRow(self.current_PE.parameter1.label, parameter1_edit)
+    self.mainFrame.formLayout_PE.addRow('', self.current_PE.parameter1_line_edit_form.horizontalLayoutWidget)
+    
+    self.mainFrame.formLayout_PE.addRow(self.current_PE.parameter2.label, parameter2_edit)
+    self.mainFrame.formLayout_PE.addRow('', self.current_PE.parameter1_line_edit_form.horizontalLayoutWidget)
+    
+    ...
+    
+    self.mainFrame.formLayout_PE.addRow(self.current_PE.parameterN.label, parameterN_edit)
+    self.mainFrame.formLayout_PE.addRow('', self.current_PE.parameterN_line_edit_form.horizontalLayoutWidget)
+</pre>
+#### in saveParameterValues:
+before lower_limit = tempFormUI.lineEdit_LowerLimit.text():
+<pre>
+#Program Elements Parameters
+if type_of == "ProgramElement":
+if parameter.name == 'parameter1':
+    tempFormUI = self.current_con.parameter1_line_edit_form
+elif parameter.name =='parameter2':
+    tempFormUI = self.current_con.parameter2_edit_form
+. . .
+elif parameter.name == 'parameterN':
+    tempFormUI = self.current_con.parameterN_line_edit_form
+</pre>
+#### in readParameterValues:
+before if (self.current_sub is not None) and (parameter.name in vars(self.current_sub).keys()):
+<pre>
+#Program Elements Parameters
+if type_of == "ProgramElement":
+if parameter.name == 'parameter1':
+    tempFormUI = self.current_con.parameter1_line_edit_form
+elif parameter.name =='parameter2':
+    tempFormUI = self.current_con.parameter2_edit_form
+. . .
+elif parameter.name == 'parameterN':
+    tempFormUI = self.current_con.parameterN_line_edit_form
+</pre>
 
 
