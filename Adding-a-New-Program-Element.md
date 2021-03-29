@@ -21,6 +21,7 @@ Parameters pest can calibrate must be numeric. To decide what parameters to add 
 14. Move new MainFrame.py file into PY_UI_Files folder and replace old one.
 ## Code
 
+At any point where you see ProgramElement, replace with the program elements name. Anywhere where you see PE, replace with a shortened version of the program elements name.
 ***
 
 ### Make a new Class
