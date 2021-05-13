@@ -11,9 +11,9 @@
 1. Go to file->settings->Project:SWMM2PEST3.0->Project Interpreter 
 2. Click on settings (⚙) then click add...
 3. Make sure Virtualenv Environment is selected on the left hand side
-4. Select Existing environment
-5. click the ... next to Interpreter
-6. Find python.exe where you installed python to (typically C:\Users\user\AppData\Local\Programs\Python\Python39\python.exe) and select OK
+4. Select New environment
+5. Choose the location you would like to save the virtual environment (The default location should be fine)
+6. Under base interpreter find python.exe where you installed python to (typically C:\Users\user\AppData\Local\Programs\Python\Python39\python.exe) and select OK
 7. Select OK then on the Project:SWMM2PEST3.0-> Project Interpreter page select the + button the right
 8. Search and install the following libraries:
     * PyQt5
